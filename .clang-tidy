@@ -1,0 +1,6 @@
+Checks: '-*,modernize-*,readability-*,bugprone-*,performance-*'
+WarningsAsErrors: '*'
+HeaderFilterRegex: '^(src|include|apps)/'
+CheckOptions:
+    - key: readability-identifier-length.IgnoredVariableNames
+      value: "^_$"
