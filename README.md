@@ -29,13 +29,17 @@ Make sure you edit the file in `~/.conan2/profiles/gcc14` or `~/.conan2/profiles
 
 Install dependencies with `conan`:
 ```bash
-# gcc14 (Release)
-conan install . -pr:a=gcc14 --build=missing -s build_type=Release
-conan install . -pr:a=gcc14 --build=missing -s build_type=Debug
+# gcc14
+conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/release --build=missing
+conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/debug --build=missing
+conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/asan --build=missing
+conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/ubsan --build=missing
 
 # clang21
-conan install . -pr:a=clang21 --build=missing -s build_type=Release
-conan install . -pr:a=clang21 --build=missing -s build_type=Debug
+conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/release --build=missing
+conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/debug --build=missing
+conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/asan --build=missing
+conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/ubsan --build=missing
 ```
 
 ### Build project with `cmake`
@@ -46,16 +50,8 @@ Build project with `cmake`:
 cmake --preset conan-release
 cmake --build --preset conan-release
 
-# Debug
+# Debug / Debug (ASan) / Debug (UBSan)
 cmake --preset conan-debug
-cmake --build --preset conan-debug
-
-# Debug (ASan)
-cmake --preset conan-debug -DUSE_ASAN=ON
-cmake --build --preset conan-debug
-
-# Debug (UBSan)
-cmake --preset conan-debug -DUSE_UBSAN=ON
 cmake --build --preset conan-debug
 ```
 

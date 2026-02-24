@@ -54,16 +54,35 @@ as part of Milestone 1. Once decided, update this section with the chosen stack.
 
 **Decided so far:**
 - C++ standard: C++20 (`-std=c++20`)
-- Compiler support: TBD
-- Build system: TBD
-- Test framework: TBD
-- Benchmark framework: TBD
-- Formatter / linter: TBD
-- Package manager: TBD
+- Compiler: Clang (primary), GCC (secondary / CI validation)
+- Build system: CMake (minimum 3.20)
+- Test framework: GoogleTest
+- Benchmark framework: Google Benchmark
+- Formatter: clang-format (Google base style, 4-space indent, 100 col limit)
+- Linter: clang-tidy (modernize, readability, bugprone, performance checks)
+- Package manager: Conan 2
 
 ## Project Structure
 
-TBD — to be designed by the user as part of Milestone 1.
+```
+nanomat/
+├── CLAUDE.md
+├── CMakeLists.txt
+├── CMakeUserPresets.json
+├── conanfile.txt
+├── .clang-format
+├── .clang-tidy
+├── include/nanomat/          # Public headers (header-only library)
+├── tests/                    # GoogleTest files
+│   └── CMakeLists.txt
+├── benchmarks/               # Google Benchmark files
+│   └── CMakeLists.txt
+├── docs/                     # Design docs, milestone tracking
+└── examples/                 # Usage examples (Milestone 10)
+```
+
+Note: `src/` will be added when non-template compiled code is needed
+(explicit template instantiations, CUDA kernels, runtime dispatch).
 
 ## Review Protocol
 

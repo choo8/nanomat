@@ -16,6 +16,13 @@ else()
 endif()
 
 # Options
+if(DEFINED ENV{USE_ASAN})
+    set(USE_ASAN $ENV{USE_ASAN} CACHE BOOL "Force ASan from environment" FORCE)
+endif()
+if(DEFINED ENV{USE_UBSAN})
+    set(USE_UBSAN $ENV{USE_UBSAN} CACHE BOOL "Force UBSan from environment" FORCE)
+endif()
+
 option(USE_ASAN "Enable Address Sanitizer" OFF)
 option(USE_UBSAN "Enable Undefined Behavior Sanitizer" OFF)
 option(BUILD_BENCHMARKS "Build benchmarks" ON)
@@ -44,7 +51,7 @@ endif()
 
 if(USE_UBSAN)
     message(STATUS "Building with Undefined Behaviour Sanitizer")
-    target_compile_options(nanomat INTERFACE -fsanitize=undefined)
+    target_compile_options(nanomat INTERFACE -fsanitize=undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
     target_link_options(nanomat INTERFACE -fsanitize=undefined)
 endif()
 
