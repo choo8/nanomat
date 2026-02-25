@@ -47,12 +47,16 @@ if(USE_ASAN)
     message(STATUS "Building with Address Sanitizer")
     target_compile_options(nanomat INTERFACE -fsanitize=address -fno-omit-frame-pointer)
     target_link_options(nanomat INTERFACE -fsanitize=address)
+
+    target_compile_definitions(nanomat INTERFACE NANOMAT_USE_ASAN)
 endif()
 
 if(USE_UBSAN)
     message(STATUS "Building with Undefined Behaviour Sanitizer")
     target_compile_options(nanomat INTERFACE -fsanitize=undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
     target_link_options(nanomat INTERFACE -fsanitize=undefined)
+
+    target_compile_definitions(nanomat INTERFACE NANOMAT_USE_UBSAN)
 endif()
 
 # Test and Subdirectories
