@@ -12,47 +12,28 @@ If you want to build `nanomat` from source, you will need to install the followi
 
 ## Build Instructions
 
-### Create `conan` profile
-
-Create `conan` profiles for either `gcc14` or `clang21`:
-```bash
-# gcc14
-conan profile detect --name gcc14 --force
-
-# clang21
-conan profile detect --name clang21 --force
-```
-
-Make sure you edit the file in `~/.conan2/profiles/gcc14` or `~/.conan2/profiles/clang21` to use the correct compilers.
-
 ### Install depedencies with `conan`
 
-Install dependencies with `conan`:
+In `conan_profiles`, there are 2 compiler profiles (`gcc14` and `clang21`) and 4 build profiles (`release`, `debug`, `asan` and `ubsan`), you can combine a compiler profile and a build profile to resolve and install the depedencies for the project:
 ```bash
-# gcc14
-conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/release --build=missing
-conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/debug --build=missing
-conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/asan --build=missing
-conan install . -pr=./conan_profiles/gcc14 -pr=./conan_profiles/ubsan --build=missing
+# gcc14 + release
+conan install . -pr ./conan_profiles/gcc14 -pr ./conan_profiles/release --build=missing
 
-# clang21
-conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/release --build=missing
-conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/debug --build=missing
-conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/asan --build=missing
-conan install . -pr=./conan_profiles/clang21 -pr=./conan_profiles/ubsan --build=missing
+# clang21 + ubsan
+conan install . -pr ./conan_profiles/clang21 -pr ./conan_profiles/ubsan --build=missing
 ```
 
 ### Build project with `cmake`
 
-Build project with `cmake`:
+After generating the files for `cmake`, configure and build with `cmake`:
 ```bash
-# Release
-cmake --preset conan-release
-cmake --build --preset conan-release
+# gcc14 + release
+cmake --preset conan-gcc-14-release-none
+cmake --build --preset conan-gcc-14-release-none
 
-# Debug / Debug (ASan) / Debug (UBSan)
-cmake --preset conan-debug
-cmake --build --preset conan-debug
+# clang21 + ubsan
+cmake --preset conan-clang-21-debug-ubsan
+cmake --build --preset conan-clang-21-debug-ubsan
 ```
 
 ### Run tests
@@ -60,11 +41,11 @@ cmake --build --preset conan-debug
 Unit tests are created with the [`GoogleTest`](https://github.com/google/googletest) framework:
 
 ```bash
-# Release
-ctest --preset conan-release
+# gcc14 + release
+ctest --preset conan-gcc-14-release-none
 
-# Debug / Debug (ASan) / Debug (UBSan)
-ctest --preset conan-debug
+# clang21 + ubsan
+ctest --preset conan-clang-21-debug-ubsan
 ```
 
 ### Run benchmarks
@@ -72,9 +53,9 @@ ctest --preset conan-debug
 Benchmarks are created with the [`Benchmark`](https://github.com/google/benchmark) framework:
 
 ```bash
-# Release
-./build/Release/benchmarks/bench_nanomat
+# gcc14 + release
+./build/gcc-14-release-none/benchmarks/bench_nanomat
 
-# Debug / Debug (ASan) / Debug (UBSan)
-./build/Debug/benchmarks/bench_nanomat
+# clang21 + ubsan
+./build/clang-21-debug-ubsan/benchmarks/bench_nanomat
 ```

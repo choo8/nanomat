@@ -1,5 +1,5 @@
 [settings]
 build_type=Debug
 
-[buildenv]
-USE_ASAN=ON
+[conf]
+user.build:sanitizer=asan
