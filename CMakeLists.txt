@@ -6,15 +6,6 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_program(CLANG_TIDY_EXE NAMES clang-tidy)
-if(CLANG_TIDY_EXE)
-    message(STATUS "clang-tidy found: ${CLANG_TIDY_EXE}")
-    # This triggers clang-tidy on every build
-    set(CMAKE_CXX_CLANG_TIDY "${CLANG_TIDY_EXE};--config-file=${CMAKE_SOURCE_DIR}/.clang-tidy")
-else()
-    message(WARNING "clang-tidy not found!")
-endif()
-
 # Options
 if(DEFINED ENV{USE_ASAN})
     set(USE_ASAN $ENV{USE_ASAN} CACHE BOOL "Force ASan from environment" FORCE)
@@ -23,9 +14,24 @@ if(DEFINED ENV{USE_UBSAN})
     set(USE_UBSAN $ENV{USE_UBSAN} CACHE BOOL "Force UBSan from environment" FORCE)
 endif()
 
+option(BUILD_BENCHMARKS "Build benchmarks" ON)
+option(RUN_CLANG_TIDY "Enable static analysis with clang-tidy" OFF)
 option(USE_ASAN "Enable Address Sanitizer" OFF)
 option(USE_UBSAN "Enable Undefined Behavior Sanitizer" OFF)
-option(BUILD_BENCHMARKS "Build benchmarks" ON)
+
+if(RUN_CLANG_TIDY)
+    find_program(CLANG_TIDY_EXE NAMES clang-tidy)
+    if(CLANG_TIDY_EXE)
+        message(STATUS "clang-tidy found: ${CLANG_TIDY_EXE}")
+        # This triggers clang-tidy on every build
+        set(CMAKE_CXX_CLANG_TIDY "${CLANG_TIDY_EXE};--config-file=${CMAKE_SOURCE_DIR}/.clang-tidy")
+    else()
+        message(WARNING "clang-tidy not found!")
+    endif()
+else()
+    message(STATUS "clang-tidy: DISABLED")
+    unset(CMAKE_CXX_CLANG_TIDY CACHE)
+endif()
 
 # Define interface library
 add_library(nanomat INTERFACE)

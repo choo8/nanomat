@@ -34,6 +34,10 @@ cmake --build --preset conan-gcc-14-release-none
 # clang21 + ubsan
 cmake --preset conan-clang-21-debug-ubsan
 cmake --build --preset conan-clang-21-debug-ubsan
+
+# gcc14 + debug + clang-tidy
+cmake --preset conan-gcc-14-debug-none -DRUN_CLANG_TIDY=ON
+cmake --build --preset conan-gcc-14-debug-none
 ```
 
 ### Run tests
