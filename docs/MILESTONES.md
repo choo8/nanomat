@@ -439,8 +439,9 @@ interpreting benchmark results.
    (forward mode). This is a significant extension — design carefully.
 8. **[Quant]**: Sparse matrix support (CSR format) with sparse solvers.
    This is a significant extension — design carefully.
-9. README, CONTRIBUTING guide, LICENSE
-10. **(Optional stretch)** Multi-architecture SIMD dispatch: add runtime CPU
+9. `.devcontainer` / `Dockerfile` for reproducible development environment
+10. README, CONTRIBUTING guide, LICENSE
+11. **(Optional stretch)** Multi-architecture SIMD dispatch: add runtime CPU
     detection (CPUID) and a second SIMD backend (e.g., AVX2-only fallback).
     This is what production libraries like Eigen and MKL do, but it's a
     significant scope addition — only pursue if the core milestones are solid.
