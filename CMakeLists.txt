@@ -76,16 +76,13 @@ endif()
 # Run clang-format formatter
 find_program(CLANG_FORMAT_EXE NAMES clang-format)
 if(CLANG_FORMAT_EXE)
-    # Find all source files in the project
-    file(GLOB_RECURSE ALL_SOURCE_FILES 
-        "${CMAKE_SOURCE_DIR}/*.cpp" 
-        "${CMAKE_SOURCE_DIR}/*.hpp" 
-        "${CMAKE_SOURCE_DIR}/*.h" 
-        "${CMAKE_SOURCE_DIR}/*.cc"
-    )
-
     add_custom_target(format
-        COMMAND ${CLANG_FORMAT_EXE} -i ${ALL_SOURCE_FILES}
+        COMMAND find ${CMAKE_SOURCE_DIR}/include
+                     ${CMAKE_SOURCE_DIR}/tests
+                     ${CMAKE_SOURCE_DIR}/benchmarks
+                     -type f \\( -name "*.cpp" -o -name "*.hpp" -o -name "*.h" -o -name "*.cc" \\)
+                     | xargs ${CLANG_FORMAT_EXE} -i
         COMMENT "Formatting all source files with clang-format..."
+        VERBATIM
     )
 endif()
